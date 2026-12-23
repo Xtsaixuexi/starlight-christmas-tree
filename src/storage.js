@@ -151,7 +151,7 @@ editor.onsubmit = async (e) => {
 };
 $("save").onclick = () => {
   const id = Date.now() + "-" + Math.random().toString(36).slice(2);
-  const bytes = new TextEncoder().encode(JSON.stringify({ id, gifts, hue, design, natural }));
+  const bytes = new TextEncoder().encode(JSON.stringify({ id, gifts, hue, design, natural, greetingData }));
   let text = "";
   for (let j = 0; j < bytes.length; j += 24576)
     text += btoa(String.fromCharCode(...bytes.subarray(j, j + 24576)));

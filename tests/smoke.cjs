@@ -46,6 +46,14 @@ async function run() {
     await page.mouse.up();
     assert.ok(await page.evaluate(()=>extra>1));
     console.log('PASS audio / replay / drag');
+    await page.click('#address');
+    await page.fill('#recipient','小雪 🎄');
+    await page.fill('#blessing','一起去看雪 <3');
+    await page.click('#put');
+    await page.click('#address');
+    await page.fill('#recipient','不要保存');
+    await page.click('#noEdit');
+    assert.equal(await page.textContent('#named'),'小雪 🎄');
     const box = page.locator('.box').nth(2);
     const msg='冬日相册 🎄\n<test> & "hello"';
     await box.click();
@@ -85,6 +93,9 @@ async function run() {
     assert.equal(await page.textContent('#note'),msg);
     await page.waitForFunction(()=>document.querySelector('#files img')?.naturalWidth>0);
     assert.deepEqual(await page.evaluate(()=>[design,hue,natural]),[4,3,false]);
+    assert.equal(await page.textContent('#named'),'小雪 🎄');
+    assert.equal(await page.textContent('#dear'),'一起去看雪 <3');
+    console.log('PASS mobile greeting / edit / cancel / export');
     for(let i=0;i<5;i++)await page.click('#next');
     assert.equal(await page.textContent('#heading'),'照片 🎄');
     await page.click('#close');

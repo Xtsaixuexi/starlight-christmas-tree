@@ -1038,16 +1038,36 @@ dialog[open]::backdrop {
     touch-action: auto;
   }
 }
+
+#address{pointer-events:auto;max-width:94%;color:inherit;padding:4px 8px;display:inline-block;border-radius:12px}
+#to{overflow-wrap:anywhere;font-size:clamp(16px,2.4vh,28px)}
+#to i{font-size:13px;color:#ffcee0;font-style:normal;vertical-align:middle}
+#writeTo input{border-radius:11px;padding:13px 10px;border:1px solid #f7b5db50;color:#ffeff5;font:16px "Microsoft YaHei",sans-serif;width:100%;background:#09031766}
+#writeTo label{display:block;font-size:14px;color:#ffcfe3;margin:17px auto 6px;text-align:left}
+#writeTo p{color:#eebcd0;font-size:13px;text-align:left;line-height:1.6}
+#writeTo h2{font:normal 34px Vibes;margin:0;color:#fff4e3}
+#writeTo button{padding:11px 16px;font-size:15px;border-radius:22px;margin:10px 4px 0;border:1px solid #ffcae356}
+#writeTo #put{background:#ffcadf;color:#4b1136}
+@media(max-aspect-ratio:1.28){
+#greeting{top:max(59px,9vh)}#to{margin-top:0;line-height:1.1;letter-spacing:.04em}
+#dear{display:block;line-height:1.4;font:14px/1.55 var(--kai);letter-spacing:.045em;margin:3px auto;width:91%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tools{gap:5px;right:3%;top:max(10px,env(safe-area-inset-top))}#tools button{height:34px;width:34px}
+#tip{font-size:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-height:710px) and (orientation:portrait){#greeting{top:52px}h1{font-size:10vw}#to{font-size:15px}#dear{margin:1px auto;font-size:12px}}
+
+#to{display:block}
 </style></head>
 <body>
 <script type="application/json" id="packed">EMPTY</script>
+<dialog id="writeTo"><form id="postcard"><h2>For You</h2><label for="recipient">送给谁</label><input id="recipient" placeholder="亲爱的你" maxlength="12" autocomplete="off"><label for="blessing">写一句祝福</label><input id="blessing" placeholder="愿你所想，皆有星光" maxlength="20" autocomplete="off"><p>点礼盒可以放照片。右上角下载按钮会把名字、祝福和所有礼物一起存进一个网页，请只发给想送的人。</p><button type="button" id="noEdit">取消</button><button id="put">写在树上</button></form></dialog>
 <main id="stage" aria-label="星光圣诞树">
 <div id="h1" class="halo"></div><div id="h2" class="halo"></div><div id="h3" class="halo"></div><div id="h4" class="halo"></div>
 <canvas id="sky"></canvas>
 <section id="source" aria-hidden="true"><header><span>✧</span>noel.js</header></section>
-<section id="greeting"><h1>Merry Christmas</h1><div class="orn">♡</div><div id="to"><span>To</span> 亲爱的你</div><div id="dear">初雪落下的时候<br>我许的愿望，刚好是你</div></section>
+<section id="greeting"><h1>Merry Christmas</h1><div class="orn">♡</div><button type="button" id="address" aria-label="写下名字和祝福"><span id="to"><span>To</span> <strong id="named">亲爱的你</strong> <i>✎</i></span></button><div id="dear">初雪落下的时候<br>我许的愿望，刚好是你</div></section>
 <div id="boxes"></div>
-<div id="tip">轻触礼物，拆开一份心意</div>
+<div id="tip">点名字写祝福 · 点礼盒拆礼物</div>
 <nav id="tools">
 <button id="styles" title="切换圣诞树造型" aria-label="切换圣诞树造型"><svg viewBox="0 0 24 24"><path d="M12 2L5 10h3l-5 5h4l-5 5h20l-5-5h4l-5-5h3ZM12 20v2"/></svg></button><button id="again" title="重播星光动画" aria-label="重播星光动画"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.4 11a8.6 8.6 0 1 1 2 7"/></svg></button>
 <button id="sound" title="播放八音盒" aria-label="播放八音盒"><svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>
@@ -2281,7 +2301,7 @@ function resize() {
   let portrait = W / H <= 1.28;
   ratio = Math.min(devicePixelRatio || 1, 2, 2700 / Math.max(W, H));
   U = portrait ? Math.min(W / 949, H / 1660) : Math.min(H / 1310, W / 1970);
-  Y = portrait ? H * 0.56 - 450 * U : H * 0.48 - 432 * U;
+  Y = portrait ? H * 0.575 - 450 * U : H * 0.48 - 432 * U;
   canvas.width = Math.round(W * ratio);
   canvas.height = Math.round(H * ratio);
   [-72, 433, 994, 979].forEach((h, i) => {
@@ -2513,6 +2533,25 @@ function setupDesign() {
   markDesign();
 }
 
+// src/greeting.js
+let greetingData=unpacked.greetingData||{to:'亲爱的你',line:'愿你所想，皆有星光'};
+const addressKey='noel:address:'+key;
+try{let stored=JSON.parse(localStorage.getItem(addressKey));if(stored&&stored.to)greetingData=stored}catch{}
+function inscription(){
+ $('named').textContent=greetingData.to;
+ $('dear').textContent=greetingData.line
+}
+inscription();
+$('address').onclick=()=>{$('recipient').value=greetingData.to;$('blessing').value=greetingData.line;$('writeTo').showModal();$('recipient').select()};
+$('noEdit').onclick=()=>$('writeTo').close();
+$('postcard').onsubmit=e=>{
+ e.preventDefault();
+ greetingData={to:$('recipient').value.trim()||'亲爱的你',line:$('blessing').value.trim()||'愿你所想，皆有星光'};
+ inscription();$('writeTo').close();
+ try{localStorage.setItem(addressKey,JSON.stringify(greetingData))}catch{}
+ toast('已写好，点右上角下载可带走整棵树。')
+};
+
 // src/storage.js
 function storeLetters() {
   return new Promise((yes, no) => {
@@ -2667,7 +2706,7 @@ editor.onsubmit = async (e) => {
 };
 $("save").onclick = () => {
   const id = Date.now() + "-" + Math.random().toString(36).slice(2);
-  const bytes = new TextEncoder().encode(JSON.stringify({ id, gifts, hue, design, natural }));
+  const bytes = new TextEncoder().encode(JSON.stringify({ id, gifts, hue, design, natural, greetingData }));
   let text = "";
   for (let j = 0; j < bytes.length; j += 24576)
     text += btoa(String.fromCharCode(...bytes.subarray(j, j + 24576)));

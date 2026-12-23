@@ -7,7 +7,7 @@ const read = (name) => file(name).toString("utf8").replace(/\r\n/g, "\n");
 
 const modules = [
   "core", "colors", "lights", "music", "geometry", "renderer",
-  "app", "gifts", "styles", "storage", "camera"
+  "app", "gifts", "styles", "greeting", "storage", "camera"
 ];
 const vision = "node_modules/@mediapipe/tasks-vision/";
 const bundle = [

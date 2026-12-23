@@ -8,13 +8,14 @@
 <style>/* CSS */</style></head>
 <body>
 <script type="application/json" id="packed">EMPTY</script>
+<dialog id="writeTo"><form id="postcard"><h2>For You</h2><label for="recipient">送给谁</label><input id="recipient" placeholder="亲爱的你" maxlength="12" autocomplete="off"><label for="blessing">写一句祝福</label><input id="blessing" placeholder="愿你所想，皆有星光" maxlength="20" autocomplete="off"><p>点礼盒可以放照片。右上角下载按钮会把名字、祝福和所有礼物一起存进一个网页，请只发给想送的人。</p><button type="button" id="noEdit">取消</button><button id="put">写在树上</button></form></dialog>
 <main id="stage" aria-label="星光圣诞树">
 <div id="h1" class="halo"></div><div id="h2" class="halo"></div><div id="h3" class="halo"></div><div id="h4" class="halo"></div>
 <canvas id="sky"></canvas>
 <section id="source" aria-hidden="true"><header><span>✧</span>noel.js</header></section>
-<section id="greeting"><h1>Merry Christmas</h1><div class="orn">♡</div><div id="to"><span>To</span> 亲爱的你</div><div id="dear">初雪落下的时候<br>我许的愿望，刚好是你</div></section>
+<section id="greeting"><h1>Merry Christmas</h1><div class="orn">♡</div><button type="button" id="address" aria-label="写下名字和祝福"><span id="to"><span>To</span> <strong id="named">亲爱的你</strong> <i>✎</i></span></button><div id="dear">初雪落下的时候<br>我许的愿望，刚好是你</div></section>
 <div id="boxes"></div>
-<div id="tip">轻触礼物，拆开一份心意</div>
+<div id="tip">点名字写祝福 · 点礼盒拆礼物</div>
 <nav id="tools">
 <button id="styles" title="切换圣诞树造型" aria-label="切换圣诞树造型"><svg viewBox="0 0 24 24"><path d="M12 2L5 10h3l-5 5h4l-5 5h20l-5-5h4l-5-5h3ZM12 20v2"/></svg></button><button id="again" title="重播星光动画" aria-label="重播星光动画"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3.4 11a8.6 8.6 0 1 1 2 7"/></svg></button>
 <button id="sound" title="播放八音盒" aria-label="播放八音盒"><svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></svg></button>

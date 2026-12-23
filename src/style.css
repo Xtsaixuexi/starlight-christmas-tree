@@ -732,3 +732,22 @@ dialog[open]::backdrop {
     touch-action: auto;
   }
 }
+
+#address{pointer-events:auto;max-width:94%;color:inherit;padding:4px 8px;display:inline-block;border-radius:12px}
+#to{overflow-wrap:anywhere;font-size:clamp(16px,2.4vh,28px)}
+#to i{font-size:13px;color:#ffcee0;font-style:normal;vertical-align:middle}
+#writeTo input{border-radius:11px;padding:13px 10px;border:1px solid #f7b5db50;color:#ffeff5;font:16px "Microsoft YaHei",sans-serif;width:100%;background:#09031766}
+#writeTo label{display:block;font-size:14px;color:#ffcfe3;margin:17px auto 6px;text-align:left}
+#writeTo p{color:#eebcd0;font-size:13px;text-align:left;line-height:1.6}
+#writeTo h2{font:normal 34px Vibes;margin:0;color:#fff4e3}
+#writeTo button{padding:11px 16px;font-size:15px;border-radius:22px;margin:10px 4px 0;border:1px solid #ffcae356}
+#writeTo #put{background:#ffcadf;color:#4b1136}
+@media(max-aspect-ratio:1.28){
+#greeting{top:max(59px,9vh)}#to{margin-top:0;line-height:1.1;letter-spacing:.04em}
+#dear{display:block;line-height:1.4;font:14px/1.55 var(--kai);letter-spacing:.045em;margin:3px auto;width:91%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tools{gap:5px;right:3%;top:max(10px,env(safe-area-inset-top))}#tools button{height:34px;width:34px}
+#tip{font-size:12px;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media(max-height:710px) and (orientation:portrait){#greeting{top:52px}h1{font-size:10vw}#to{font-size:15px}#dear{margin:1px auto;font-size:12px}}
+
+#to{display:block}

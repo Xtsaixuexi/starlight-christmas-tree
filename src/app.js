@@ -63,7 +63,7 @@ function resize() {
   let portrait = W / H <= 1.28;
   ratio = Math.min(devicePixelRatio || 1, 2, 2700 / Math.max(W, H));
   U = portrait ? Math.min(W / 949, H / 1660) : Math.min(H / 1310, W / 1970);
-  Y = portrait ? H * 0.56 - 450 * U : H * 0.48 - 432 * U;
+  Y = portrait ? H * 0.575 - 450 * U : H * 0.48 - 432 * U;
   canvas.width = Math.round(W * ratio);
   canvas.height = Math.round(H * ratio);
   [-72, 433, 994, 979].forEach((h, i) => {

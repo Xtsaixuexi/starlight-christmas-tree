@@ -8,7 +8,15 @@
 
 ![八款星光圣诞树](docs/preview.jpg)
 
+## 极光版 · v1.1.0
+
+[下载离线贺卡和两条宣传片](https://github.com/Xtsaixuexi/starlight-christmas-tree/releases/tag/v1.1.0) · [竖屏封面](docs/aurora.jpg) · [动画和配乐源码](film/)
+
+手机版支持填写收件人和祝福。动画宣传片加入极光湖面、星尘转场和玻璃挂球。视频中的雪山场景和字幕为宣传片专用，互动网页使用原版星空背景。
+
 ## 三步做一份礼物
+
+先点 **To 亲爱的你**，写下名字和祝福，点「写在树上」。
 
 1. **挑一棵树**　点右上角的树形图标选择八款造型之一，点水滴图标选择六种灯色。拖动可旋转，音符图标控制音乐。
 2. **装入礼物**　点树下的盒子，再点「装入礼物」，替换名字和留言，选择照片或其他文件并保存。五份礼物共用 20 MiB 附件额度。
@@ -33,6 +41,7 @@
 | `src/colors.js`、`styles.js` | 灯色、造型及礼物配色 |
 | `src/app.js`、`core.js` | 动画、礼物图形和交互 |
 | `src/gifts.js`、`storage.js` | 默认留言、附件、本地保存和分享 |
+| `src/greeting.js` | 编辑收件人和祝福，用文本方式安全显示 |
 | `src/camera.js`、`music.js` | 手势识别与 Web Audio 八音盒 |
 
 使用 Node.js 20 或更高版本。首次安装依赖需要网络。
@@ -48,7 +57,7 @@ npm test
 
 ## English
 
-Open **index.html** in a recent desktop browser. Pick a tree and a light color, click a gift, and choose **装入礼物** to add photos and a message. Press **保存礼物** to save locally. Use the download arrow to export a self-contained HTML file you can share. The five boxes share a 20 MiB attachment limit.
+Open **index.html** in a recent desktop or mobile browser. Tap the name below Merry Christmas to personalize the greeting. Pick a tree and a light color, click a gift, and choose **装入礼物** to add photos and a message. Press **保存礼物** to save locally. Use the download arrow to export a self-contained HTML file you can share. The five boxes share a 20 MiB attachment limit.
 
 Camera access is optional. Enable the hand icon, move your open hand sideways to select a gift, then pinch your thumb and index finger to open it. Release and pinch again to close. Hand tracking runs on your device. Treat exported files as private, since all embedded content can be read by anyone who receives them.
 
